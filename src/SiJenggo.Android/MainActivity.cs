@@ -28,7 +28,7 @@ namespace SiJenggo.Android;
 public class MainActivity : Activity, ISurfaceHolderCallback
 {
     private const string Tag = "SiJenggo";
-    private const string AssetVersion = "0.1.1";
+    private const string AssetVersion = "0.1.2";
 
     [DllImport("android")]
     private static extern nint ANativeWindow_fromSurface(nint env, nint surface);
@@ -313,7 +313,18 @@ public class MainActivity : Activity, ISurfaceHolderCallback
         if (world.IsAlive(p))
         {
             ref var player = ref world.Get<Player>(p);
-            text = $"{Characters.Get(player.Character).Name[language]}  {(int)(world.Get<Health>(p).Fraction * 100)}%   Rage {(int)world.Get<Rage>(p).Meter}%   ×{player.Lives}";
+            var holder = world.Get<WeaponHolder>(p);
+            string weaponText = holder.Weapon != WeaponId.None ? $"   · {Weapons.Get(holder.Weapon).Name[language]} ({holder.Durability})" : string.Empty;
+            text = $"{Characters.Get(player.Character).Name[language]}  {(int)(world.Get<Health>(p).Fraction * 100)}%   Rage {(int)world.Get<Rage>(p).Meter}%   ×{player.Lives}{weaponText}";
+            var near = session.NearbyWeapon(p);
+            if (near != WeaponId.None)
+            {
+                string wname = Weapons.Get(near).Name[language];
+                string hint = holder.Weapon != WeaponId.None
+                    ? (language == Language.Indonesian ? $"[U] Ganti ke {wname}" : $"[U] Swap to {wname}")
+                    : (language == Language.Indonesian ? $"[J/U] Ambil {wname}" : $"[J/U] Pick up {wname}");
+                text += $"\n{hint}";
+            }
         }
 
         var boss = session.BossEntity;

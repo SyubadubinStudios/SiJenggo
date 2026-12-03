@@ -165,6 +165,14 @@ public static class Strings
         ["coop.airlaunch"] = new("KOMBO UDARA BERSAMA!", "AIR LAUNCH COMBO!"),
         ["coop.revive"] = new("BANGKIT LAGI!", "BACK ON YOUR FEET!"),
         ["weapon.broke"] = new("{0} patah", "{0} broke"),
+        ["hud.pickup.weapon"] = new("Tekan J / U: Ambil {0}", "Press J / U: Pick up {0}"),
+        ["hud.swap.weapon"] = new("Tekan U: Ganti ke {0}", "Press U: Swap to {0}"),
+        ["pickup.weapon"] = new("Mengambil {0}", "Picked up {0}"),
+        ["pickup.nasipadang"] = new("Nasi Padang · HP Penuh!", "Nasi Padang · Full HP!"),
+        ["pickup.sate"] = new("Sate · +50% HP", "Satay · +50% HP"),
+        ["pickup.esteh"] = new("Es Teh · +15% HP & Semangat Penuh", "Iced Tea · +15% HP & Full Spirit"),
+        ["pickup.kopi"] = new("Kopi Tubruk · +40% Rage", "Kopi Tubruk · +40% Rage"),
+        ["pickup.uang"] = new("Uang · +1.000 Skor", "Cash · +1,000 Score"),
     };
 
     public static string Get(string key) => s_text.TryGetValue(key, out var t) ? t[Language] : key;
@@ -190,7 +198,7 @@ public static class Strings
     private static readonly (LocText Action, LocText Keys, LocText Pad)[] s_controls =
     [
         (new("Bergerak", "Move"), new("WASD  ·  P2: panah", "WASD  ·  P2: arrows"), new("Stik kiri / D-pad", "Left stick / D-pad")),
-        (new("Serangan ringan (kombo)", "Light attack (combo)"), LocText.Same("J  ·  P2: Num1"), LocText.Same("X")),
+        (new("Serangan ringan (kombo / ambil senjata)", "Light attack (combo / pick up weapon)"), LocText.Same("J  ·  P2: Num1"), LocText.Same("X")),
         (new("Serangan berat / serudukan", "Heavy attack / dash attack"), LocText.Same("K  ·  P2: Num2"), LocText.Same("Y")),
         (new("Lompat", "Jump"), new("Spasi / L  ·  P2: Num3", "Space / L  ·  P2: Num3"), LocText.Same("A")),
         (new("Jurus spesial (+ arah)", "Special (+ direction)"), LocText.Same("I  ·  P2: Num4"), LocText.Same("B")),

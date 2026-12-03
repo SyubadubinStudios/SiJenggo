@@ -4,7 +4,7 @@
 ; Dibuat oleh Ariana Mischa Fadhila dari Syubadubin Studios.
 
 #ifndef AppVersion
-  #define AppVersion "0.1.1"
+  #define AppVersion "0.1.2"
 #endif
 #ifndef SourceDir
   #define SourceDir "..\..\..\artifacts\publish\win-x64"

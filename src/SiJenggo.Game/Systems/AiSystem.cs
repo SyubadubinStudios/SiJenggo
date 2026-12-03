@@ -159,11 +159,17 @@ public sealed partial class GameSession
             brain.State = AiState.FetchWeapon;
             if (MathX.GroundDistance(wpos, t.Position) < 0.7f)
             {
-                World.Destroy(wid);
-                var picked = World.Get<Pickup>(wid).Weapon;
-                weapon.Weapon = picked;
-                weapon.Durability = Weapons.Get(picked).Durability;
-                Emit(GameEventKind.PickupTaken, e, Entity.Null, wpos, param: 100 + (int)picked);
+                ref var pk = ref World.Get<Pickup>(wid);
+                if (pk.Weapon != WeaponId.None)
+                {
+                    var picked = pk.Weapon;
+                    pk.Weapon = WeaponId.None;
+                    World.Destroy(wid);
+                    weapon.Weapon = picked;
+                    weapon.Durability = Weapons.Get(picked).Durability;
+                    Emit(GameEventKind.PickupTaken, e, Entity.Null, wpos, param: 100 + (int)picked);
+                }
+
                 brain.State = AiState.Approach;
             }
             else
@@ -287,7 +293,8 @@ public sealed partial class GameSession
         var pool = World.Pool<Pickup>();
         foreach (int id in pool.EntityIds)
         {
-            if (pool.Get(id).Kind != PickupKind.Weapon)
+            ref var pk = ref pool.Get(id);
+            if (pk.Kind != PickupKind.Weapon || pk.Weapon == WeaponId.None)
             {
                 continue;
             }

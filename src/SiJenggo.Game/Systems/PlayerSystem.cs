@@ -216,6 +216,11 @@ public sealed partial class GameSession
         if (Wants(ref p, InputButtons.Light))
         {
             Consume(ref p, InputButtons.Light);
+            if (weapon.Weapon == WeaponId.None && TryPickupWeapon(e, t, ref weapon))
+            {
+                return true;
+            }
+
             f.ComboStep = 0;
             StartMove(e, ref f, ChainMove(def, weapon.Weapon, 0));
             return true;
@@ -339,30 +344,89 @@ public sealed partial class GameSession
         return TryTeamFinisher(e, ref f, ref rage, pos);
     }
 
+    internal const float WeaponPickupRange = 1.4f;
+    internal const float WeaponPickupMaxY = 1.0f;
+
+    /// <summary>Returns the closest pickable floor weapon near <paramref name="player"/> (or <see cref="WeaponId.None"/>).</summary>
+    public WeaponId NearbyWeapon(Entity player)
+    {
+        if (!World.IsAlive(player) || !World.Has<Fighter>(player))
+        {
+            return WeaponId.None;
+        }
+
+        var state = World.Get<Fighter>(player).State;
+        if (state is FighterState.Dead or FighterState.Downed or FighterState.Carrying or FighterState.Grabbing or FighterState.Grabbed)
+        {
+            return WeaponId.None;
+        }
+
+        return FindNearestWeapon(World.Get<Transform>(player).Position, out int id) ? World.Pool<Pickup>().Get(id).Weapon : WeaponId.None;
+    }
+
+    private bool FindNearestWeapon(Vector3 pos, out int entityId)
+    {
+        entityId = -1;
+        float best = WeaponPickupRange;
+        var pickups = World.Pool<Pickup>();
+        var transforms = World.Pool<Transform>();
+        foreach (int id in pickups.EntityIds)
+        {
+            ref var pk = ref pickups.Get(id);
+            if (pk.Kind != PickupKind.Weapon || pk.Weapon == WeaponId.None)
+            {
+                continue;
+            }
+
+            var pp = transforms.Get(id).Position;
+            if (pp.Y >= WeaponPickupMaxY)
+            {
+                continue;
+            }
+
+            float d = MathX.GroundDistance(pp, pos);
+            if (d <= best)
+            {
+                best = d;
+                entityId = id;
+            }
+        }
+
+        return entityId >= 0;
+    }
+
+    private bool TryPickupWeapon(Entity e, in Transform t, ref WeaponHolder weapon)
+    {
+        if (!FindNearestWeapon(t.Position, out int id))
+        {
+            return false;
+        }
+
+        ref var pk = ref World.Pool<Pickup>().Get(id);
+        var picked = pk.Weapon;
+        var pp = World.Pool<Transform>().Get(id).Position;
+        // Mark consumed immediately so another fighter cannot grab the same pickup before World.Flush().
+        pk.Weapon = WeaponId.None;
+        World.Destroy(World.Handle(id));
+
+        if (weapon.Weapon != WeaponId.None)
+        {
+            SpawnPickup(PickupKind.Weapon, t.Position + new Vector3(-t.Facing * 0.4f, 0.4f, 0), weapon.Weapon).Also(this, dropped: true);
+        }
+
+        weapon.Weapon = picked;
+        weapon.Durability = Weapons.Get(picked).Durability;
+        Emit(GameEventKind.PickupTaken, e, Entity.Null, pp, param: 100 + (int)picked);
+        return true;
+    }
+
     /// <summary>Grab: weapon/food pickup, prop lift, enemy grab (or double grab with a partner). Returns true if something happened.</summary>
     private bool TryGrabInteract(Entity e, ref Player p, ref Fighter f, ref Transform t, ref WeaponHolder weapon)
     {
-        // 1. Pickups on the floor.
-        var pickups = World.Pool<Pickup>();
-        var pickupIds = pickups.EntityIds;
-        for (int i = pickupIds.Length - 1; i >= 0; i--)
+        // 1. Weapons on the floor.
+        if (TryPickupWeapon(e, t, ref weapon))
         {
-            int id = pickupIds[i];
-            ref var pk = ref pickups.Get(id);
-            var pp = World.Pool<Transform>().Get(id).Position;
-            if (pk.Kind == PickupKind.Weapon && MathX.GroundDistance(pp, t.Position) < 1.0f && pp.Y < 0.5f)
-            {
-                if (weapon.Weapon != WeaponId.None)
-                {
-                    SpawnPickup(PickupKind.Weapon, t.Position + new Vector3(0, 0.6f, 0), weapon.Weapon).Also(this, dropped: true);
-                }
-
-                weapon.Weapon = pk.Weapon;
-                weapon.Durability = Weapons.Get(pk.Weapon).Durability;
-                Emit(GameEventKind.PickupTaken, e, Entity.Null, pp, param: 100 + (int)pk.Weapon);
-                World.Destroy(World.Handle(id));
-                return true;
-            }
+            return true;
         }
 
         // 2. A grabbable enemy in front.

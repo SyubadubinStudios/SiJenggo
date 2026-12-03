@@ -540,5 +540,14 @@
  "Type": "Fon",
  "Languages": "Bahasa",
  "Don't go home until you've won": "Jangan balik sebelum menang",
- "Thanks to every village fighter out there.": "Terima kasih kepada semua pendekar kampung di luar sana."
+ "Thanks to every village fighter out there.": "Terima kasih kepada semua pendekar kampung di luar sana.",
+ "Press J / U: Pick up {0}": "Tekan J / U: Ambil {0}",
+ "Press U: Swap to {0}": "Tekan U: Tukar ke {0}",
+ "Picked up {0}": "Mengambil {0}",
+ "Nasi Padang · Full HP!": "Nasi Padang · HP Penuh!",
+ "Satay · +50% HP": "Sate · +50% HP",
+ "Iced Tea · +15% HP & Full Spirit": "Teh Ais · +15% HP & Semangat Penuh",
+ "Kopi Tubruk · +40% Rage": "Kopi Tubruk · +40% Murka",
+ "Cash · +1,000 Score": "Wang · +1,000 Skor",
+ "Light attack (combo / pick up weapon)": "Serangan ringan (kombo / ambil senjata)"
 }

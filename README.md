@@ -11,7 +11,7 @@ A 3D side-scrolling beat 'em up set across Indonesia, built on **.NET 10**, **Th
 rendering behind a Three.js-style C# API) and **Avalonia UI**.
 · Beat 'em up 3D side-scrolling berlatar Indonesia, dibangun dengan **.NET 10**, **ThreeNet**, dan **Avalonia UI**.
 
-**⬇ Download / Unduh v0.1.1:** [Windows](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-0.1.1-win-x64-setup.exe) · [Debian/Ubuntu](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/sijenggo_0.1.1_amd64.deb) · [Linux](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-0.1.1-linux-x64.tar.gz) · [macOS Apple silicon](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-0.1.1-macos-arm64.zip) · [macOS Intel](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-0.1.1-macos-x64.zip) · [Android](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-0.1.1-android.apk)
+**⬇ Download / Unduh v0.1.2:** [Windows](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-0.1.2-win-x64-setup.exe) · [Debian/Ubuntu](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/sijenggo_0.1.2_amd64.deb) · [Linux](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-0.1.2-linux-x64.tar.gz) · [macOS Apple silicon](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-0.1.2-macos-arm64.zip) · [macOS Intel](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-0.1.2-macos-x64.zip) · [Android](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-0.1.2-android.apk)
 
 [English](#english) · [Bahasa Indonesia](#bahasa-indonesia) · Docs: [EN](docs/en/README.md) / [ID](docs/id/README.md)
 
@@ -57,18 +57,18 @@ rendering behind a Three.js-style C# API) and **Avalonia UI**.
 
 ### Download
 
-Latest version: **[v0.1.1](https://github.com/SyubadubinStudios/SiJenggo/releases/tag/v0.1.1)** (older builds on the
+Latest version: **[v0.1.2](https://github.com/SyubadubinStudios/SiJenggo/releases/tag/v0.1.2)** (older builds on the
 [Releases](https://github.com/SyubadubinStudios/SiJenggo/releases) page). A GPU with DirectX 12, Metal or Vulkan is required.
 
 | Platform | File | How |
 |---|---|---|
-| Windows 10/11 x64 | [`SiJenggo-0.1.1-win-x64-setup.exe`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-0.1.1-win-x64-setup.exe) | Run the installer (per user, no admin). Or the [`SiJenggo-0.1.1-win-x64-portable.zip`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-0.1.1-win-x64-portable.zip). |
-| Debian / Ubuntu | [`sijenggo_0.1.1_amd64.deb`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/sijenggo_0.1.1_amd64.deb) | `sudo apt install ./sijenggo_0.1.1_amd64.deb`, then run `sijenggo` |
-| Other Linux x64 | [`SiJenggo-0.1.1-linux-x64.tar.gz`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-0.1.1-linux-x64.tar.gz) | Unpack, then `./install.sh` (per user) or run `./SiJenggo` |
-| macOS (Apple silicon / Intel) | [`SiJenggo-0.1.1-macos-arm64.zip`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-0.1.1-macos-arm64.zip) / [`SiJenggo-0.1.1-macos-x64.zip`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-0.1.1-macos-x64.zip) | Unzip, move "Si Jenggo.app" to Applications, right-click > Open the first time (ad-hoc signed, not notarised) |
-| Android 8+ | [`SiJenggo-0.1.1-android.apk`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-0.1.1-android.apk) | Allow installing from this source and open the APK (preview: touch controls, Story mode) |
+| Windows 10/11 x64 | [`SiJenggo-0.1.2-win-x64-setup.exe`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-0.1.2-win-x64-setup.exe) | Run the installer (per user, no admin). Or the [`SiJenggo-0.1.2-win-x64-portable.zip`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-0.1.2-win-x64-portable.zip). |
+| Debian / Ubuntu | [`sijenggo_0.1.2_amd64.deb`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/sijenggo_0.1.2_amd64.deb) | `sudo apt install ./sijenggo_0.1.2_amd64.deb`, then run `sijenggo` |
+| Other Linux x64 | [`SiJenggo-0.1.2-linux-x64.tar.gz`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-0.1.2-linux-x64.tar.gz) | Unpack, then `./install.sh` (per user) or run `./SiJenggo` |
+| macOS (Apple silicon / Intel) | [`SiJenggo-0.1.2-macos-arm64.zip`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-0.1.2-macos-arm64.zip) / [`SiJenggo-0.1.2-macos-x64.zip`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-0.1.2-macos-x64.zip) | Unzip, move "Si Jenggo.app" to Applications, right-click > Open the first time (ad-hoc signed, not notarised) |
+| Android 8+ | [`SiJenggo-0.1.2-android.apk`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-0.1.2-android.apk) | Allow installing from this source and open the APK (preview: touch controls, Story mode) |
 
-Optional online relay: [win-x64](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-Server-0.1.1-win-x64.zip) · [linux-x64](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-Server-0.1.1-linux-x64.zip) · [osx-arm64](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-Server-0.1.1-osx-arm64.zip). Checksums: [SHA256SUMS.txt](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SHA256SUMS.txt). Installers are built with
+Optional online relay: [win-x64](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-Server-0.1.2-win-x64.zip) · [linux-x64](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-Server-0.1.2-linux-x64.zip) · [osx-arm64](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-Server-0.1.2-osx-arm64.zip). Checksums: [SHA256SUMS.txt](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SHA256SUMS.txt). Installers are built with
 `python tools/packaging/build_release.py` (needs Inno Setup and rcodesign, see the script).
 
 ### Run it
@@ -77,7 +77,7 @@ Requirements: .NET 10 SDK and a GPU with DirectX 12, Metal or Vulkan.
 
 ```bash
 dotnet run --project src/SiJenggo.App            # play
-dotnet test                                       # 51 tests (simulation, rollback, languages, voice, cutscenes)
+dotnet test                                       # 54 tests (simulation, rollback, languages, voice, cutscenes)
 dotnet run --project src/SiJenggo.Server -- 27960 # optional online relay
 dotnet run --project src/SiJenggo.App -- --capture docs/screenshots   # regenerate screenshots
 dotnet run -c Release --project tools/SiJenggo.Balance   # headless AI balance sweep (docs/en/BALANCE.md)
@@ -89,7 +89,7 @@ dotnet build src/SiJenggo.Android -c Release      # Android APK (android workloa
 | Action | Player 1 keyboard | Player 2 keyboard | Gamepad |
 |---|---|---|---|
 | Move | WASD | Arrows | Left stick / D-pad |
-| Light attack (combo) | J | Num1 | X |
+| Light attack (combo / pick up weapon) | J | Num1 | X |
 | Heavy / dash attack | K | Num2 | Y |
 | Jump | Space / L | Num3 | A |
 | Special (+ direction) | I | Num4 | B |
@@ -156,18 +156,18 @@ Details: [architecture](docs/en/ARCHITECTURE.md), [gameplay](docs/en/GAMEPLAY.md
 
 ### Unduh
 
-Versi terbaru: **[v0.1.1](https://github.com/SyubadubinStudios/SiJenggo/releases/tag/v0.1.1)** (build lama di halaman
+Versi terbaru: **[v0.1.2](https://github.com/SyubadubinStudios/SiJenggo/releases/tag/v0.1.2)** (build lama di halaman
 [Releases](https://github.com/SyubadubinStudios/SiJenggo/releases)). Butuh GPU dengan DirectX 12, Metal, atau Vulkan.
 
 | Platform | File | Cara |
 |---|---|---|
-| Windows 10/11 x64 | [`SiJenggo-0.1.1-win-x64-setup.exe`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-0.1.1-win-x64-setup.exe) | Jalankan installer (per pengguna, tanpa admin). Atau [`SiJenggo-0.1.1-win-x64-portable.zip`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-0.1.1-win-x64-portable.zip). |
-| Debian / Ubuntu | [`sijenggo_0.1.1_amd64.deb`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/sijenggo_0.1.1_amd64.deb) | `sudo apt install ./sijenggo_0.1.1_amd64.deb`, lalu jalankan `sijenggo` |
-| Linux x64 lain | [`SiJenggo-0.1.1-linux-x64.tar.gz`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-0.1.1-linux-x64.tar.gz) | Ekstrak, lalu `./install.sh` (per pengguna) atau jalankan `./SiJenggo` |
-| macOS (Apple silicon / Intel) | [`SiJenggo-0.1.1-macos-arm64.zip`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-0.1.1-macos-arm64.zip) / [`SiJenggo-0.1.1-macos-x64.zip`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-0.1.1-macos-x64.zip) | Ekstrak, pindahkan "Si Jenggo.app" ke Applications, klik kanan > Open saat pertama kali (tanda tangan ad-hoc, belum dinotarisasi) |
-| Android 8+ | [`SiJenggo-0.1.1-android.apk`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-0.1.1-android.apk) | Izinkan instalasi dari sumber ini lalu buka APK-nya (pratinjau: kontrol sentuh, mode Cerita) |
+| Windows 10/11 x64 | [`SiJenggo-0.1.2-win-x64-setup.exe`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-0.1.2-win-x64-setup.exe) | Jalankan installer (per pengguna, tanpa admin). Atau [`SiJenggo-0.1.2-win-x64-portable.zip`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-0.1.2-win-x64-portable.zip). |
+| Debian / Ubuntu | [`sijenggo_0.1.2_amd64.deb`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/sijenggo_0.1.2_amd64.deb) | `sudo apt install ./sijenggo_0.1.2_amd64.deb`, lalu jalankan `sijenggo` |
+| Linux x64 lain | [`SiJenggo-0.1.2-linux-x64.tar.gz`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-0.1.2-linux-x64.tar.gz) | Ekstrak, lalu `./install.sh` (per pengguna) atau jalankan `./SiJenggo` |
+| macOS (Apple silicon / Intel) | [`SiJenggo-0.1.2-macos-arm64.zip`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-0.1.2-macos-arm64.zip) / [`SiJenggo-0.1.2-macos-x64.zip`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-0.1.2-macos-x64.zip) | Ekstrak, pindahkan "Si Jenggo.app" ke Applications, klik kanan > Open saat pertama kali (tanda tangan ad-hoc, belum dinotarisasi) |
+| Android 8+ | [`SiJenggo-0.1.2-android.apk`](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-0.1.2-android.apk) | Izinkan instalasi dari sumber ini lalu buka APK-nya (pratinjau: kontrol sentuh, mode Cerita) |
 
-Relay online opsional: [win-x64](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-Server-0.1.1-win-x64.zip) · [linux-x64](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-Server-0.1.1-linux-x64.zip) · [osx-arm64](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SiJenggo-Server-0.1.1-osx-arm64.zip). Checksum: [SHA256SUMS.txt](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.1/SHA256SUMS.txt). Installer dibuat dengan
+Relay online opsional: [win-x64](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-Server-0.1.2-win-x64.zip) · [linux-x64](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-Server-0.1.2-linux-x64.zip) · [osx-arm64](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SiJenggo-Server-0.1.2-osx-arm64.zip). Checksum: [SHA256SUMS.txt](https://github.com/SyubadubinStudios/SiJenggo/releases/download/v0.1.2/SHA256SUMS.txt). Installer dibuat dengan
 `python tools/packaging/build_release.py` (butuh Inno Setup dan rcodesign, lihat skripnya).
 
 ### Menjalankan
@@ -176,7 +176,7 @@ Kebutuhan: .NET 10 SDK dan GPU dengan DirectX 12, Metal, atau Vulkan.
 
 ```bash
 dotnet run --project src/SiJenggo.App            # main
-dotnet test                                       # 51 tes (simulasi, rollback, bahasa, suara, sinematik)
+dotnet test                                       # 54 tes (simulasi, rollback, bahasa, suara, sinematik)
 dotnet run --project src/SiJenggo.Server -- 27960 # relay online (opsional)
 dotnet run --project src/SiJenggo.App -- --capture docs/screenshots   # buat ulang screenshot
 dotnet run -c Release --project tools/SiJenggo.Balance   # sweep keseimbangan AI tanpa layar (docs/id/KESEIMBANGAN.md)

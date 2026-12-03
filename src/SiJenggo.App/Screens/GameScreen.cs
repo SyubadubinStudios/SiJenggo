@@ -53,6 +53,8 @@ public sealed class GameScreen : Screen
     private readonly TextBlock _dialogName;
     private readonly TextBlock _dialogText;
     private readonly TextBlock _waveText;
+    private readonly Border _pickupPrompt;
+    private readonly TextBlock _pickupPromptText;
     private readonly Border _waiting;
     private readonly Grid _overlay = new() { IsVisible = false };
     private float _titleTime, _calloutTime, _dialogTime, _goTime;
@@ -162,6 +164,20 @@ public sealed class GameScreen : Screen
         _waveText.VerticalAlignment = VerticalAlignment.Top;
         _waveText.Margin = new Thickness(0, 24, 0, 0);
         hud.Children.Add(_waveText);
+
+        _pickupPromptText = UiKit.Text(string.Empty, 20, Palette.AspalBrush, FontWeight.Bold);
+        _pickupPrompt = new Border
+        {
+            Background = Palette.KunyitBrush,
+            Padding = new Thickness(18, 7),
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Bottom,
+            Margin = new Thickness(0, 0, 0, 108),
+            RenderTransform = new RotateTransform(-1),
+            Child = _pickupPromptText,
+            IsVisible = false,
+        };
+        hud.Children.Add(_pickupPrompt);
 
         _waiting = new Border
         {
@@ -395,8 +411,9 @@ public sealed class GameScreen : Screen
                 panel.RageLabel.Foreground = rage.Active || rage.Meter >= 100 ? Palette.KunyitBrush : Palette.KapurDim;
             }
 
-            var weapon = world.Get<WeaponHolder>(e).Weapon;
-            string info = $"{Strings.Get("result.score")} {player.Score:N0}   ·   {Strings.Get("hud.lives")} ×{player.Lives}" + (weapon != WeaponId.None ? $"   ·   {Strings.T(Weapons.Get(weapon).Name)}" : string.Empty);
+            var holder = world.Get<WeaponHolder>(e);
+            string weaponInfo = holder.Weapon != WeaponId.None ? $"   ·   {Strings.T(Weapons.Get(holder.Weapon).Name)} ({holder.Durability})" : string.Empty;
+            string info = $"{Strings.Get("result.score")} {player.Score:N0}   ·   {Strings.Get("hud.lives")} ×{player.Lives}{weaponInfo}";
             if (panel.Info.Text != info)
             {
                 panel.Info.Text = info;
@@ -462,6 +479,31 @@ public sealed class GameScreen : Screen
         if (_waveText.Text != wave)
         {
             _waveText.Text = wave;
+        }
+
+        // Nearby floor-weapon pickup prompt for any human player.
+        string prompt = string.Empty;
+        for (int slot = 0; slot < session.PlayerCount; slot++)
+        {
+            var pe = session.PlayerEntity(slot);
+            if (!world.IsAlive(pe) || world.Get<Player>(pe).IsAi)
+            {
+                continue;
+            }
+
+            var near = session.NearbyWeapon(pe);
+            if (near != WeaponId.None)
+            {
+                bool holding = world.Get<WeaponHolder>(pe).Weapon != WeaponId.None;
+                prompt = Strings.Format(holding ? "hud.swap.weapon" : "hud.pickup.weapon", Strings.T(Weapons.Get(near).Name));
+                break;
+            }
+        }
+
+        _pickupPrompt.IsVisible = !string.IsNullOrEmpty(prompt) && !_cutLayer.IsVisible;
+        if (_pickupPrompt.IsVisible && _pickupPromptText.Text != prompt)
+        {
+            _pickupPromptText.Text = prompt;
         }
 
         // GO arrow blinks after a wave is cleared.
@@ -584,6 +626,29 @@ public sealed class GameScreen : Screen
 
             case GameEventKind.Go:
                 _goTime = 0;
+                break;
+            case GameEventKind.PickupTaken when session.World.IsAlive(ev.Source) && session.World.Has<Player>(ev.Source):
+                if (ev.Param >= 100)
+                {
+                    ShowToast(Strings.Format("pickup.weapon", Strings.T(Weapons.Get((WeaponId)(ev.Param - 100)).Name)));
+                }
+                else
+                {
+                    string? key = (PickupKind)ev.Param switch
+                    {
+                        PickupKind.NasiPadang => "pickup.nasipadang",
+                        PickupKind.Sate => "pickup.sate",
+                        PickupKind.EsTeh => "pickup.esteh",
+                        PickupKind.KopiTubruk => "pickup.kopi",
+                        PickupKind.Uang => "pickup.uang",
+                        _ => null,
+                    };
+                    if (key is not null)
+                    {
+                        ShowToast(Strings.Get(key));
+                    }
+                }
+
                 break;
             case GameEventKind.WeaponBroken:
                 ShowToast(Strings.Format("weapon.broke", Strings.T(Weapons.Get((WeaponId)ev.Param).Name)));

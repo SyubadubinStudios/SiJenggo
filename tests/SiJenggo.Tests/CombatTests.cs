@@ -160,11 +160,73 @@ public class CombatTests
         var s = TestHelpers.NewSession();
         var p = s.Player();
         s.SpawnPickup(PickupKind.Weapon, s.T(p).Position + new Vector3(0.3f, 0, 0), WeaponId.Golok);
+        Assert.Equal(WeaponId.Golok, s.NearbyWeapon(p));
         s.Tap(InputButtons.Grab);
         Assert.Equal(WeaponId.Golok, s.World.Get<WeaponHolder>(p).Weapon);
+        Assert.Equal(WeaponId.None, s.NearbyWeapon(p));
 
         s.Tap(InputButtons.Light);
         Assert.Equal(Weapons.Get(WeaponId.Golok).Chain[0], s.F(p).Move);
+    }
+
+    [Fact]
+    public void Light_picks_up_a_nearby_weapon_when_empty_handed_and_attacks_when_armed()
+    {
+        var s = TestHelpers.NewSession();
+        var p = s.Player();
+        // Generous range (1.3m) and newly dropped height (0.8m) can both be picked up with Light (J).
+        s.SpawnPickup(PickupKind.Weapon, s.T(p).Position + new Vector3(1.3f, 0.8f, 0), WeaponId.Celurit);
+        Assert.Equal(WeaponId.Celurit, s.NearbyWeapon(p));
+
+        s.Tap(InputButtons.Light);
+        Assert.Equal(WeaponId.Celurit, s.World.Get<WeaponHolder>(p).Weapon);
+
+        // When already holding a weapon, Light attacks even if another weapon lies nearby; Grab swaps.
+        s.SpawnPickup(PickupKind.Weapon, s.T(p).Position + new Vector3(0.5f, 0, 0), WeaponId.Mandau);
+        s.Tap(InputButtons.Light);
+        Assert.Equal(WeaponId.Celurit, s.World.Get<WeaponHolder>(p).Weapon);
+        Assert.Equal(Weapons.Get(WeaponId.Celurit).Chain[0], s.F(p).Move);
+
+        s.Run(40);
+        s.Tap(InputButtons.Grab);
+        Assert.Equal(WeaponId.Mandau, s.World.Get<WeaponHolder>(p).Weapon);
+    }
+
+    [Fact]
+    public void Kopi_tubruk_is_not_wasted_when_rage_is_full_and_extends_active_rage()
+    {
+        var s = TestHelpers.NewSession();
+        var p = s.Player();
+        ref var rage = ref s.World.Get<Rage>(p);
+        rage.Meter = 100;
+
+        // Full rage meter: coffee stays on the floor instead of vanishing.
+        var coffee = s.SpawnPickup(PickupKind.KopiTubruk, s.T(p).Position);
+        s.Run(2);
+        Assert.True(s.World.IsAlive(coffee));
+
+        // Activate rage and drain halfway: coffee is consumed and extends active rage duration!
+        s.Tap(InputButtons.Rage);
+        Assert.True(s.World.Get<Rage>(p).Active);
+        s.World.Get<Rage>(p).ActiveTicks = 200;
+        s.Run(2);
+        Assert.False(s.World.IsAlive(coffee));
+        Assert.True(s.World.Get<Rage>(p).ActiveTicks > 350);
+    }
+
+    [Fact]
+    public void Two_players_cannot_duplicate_the_same_floor_weapon_on_one_tick()
+    {
+        var s = TestHelpers.NewSession(players: 2);
+        var p0 = s.PlayerEntity(0);
+        var p1 = s.PlayerEntity(1);
+        s.T(p1).Position = s.T(p0).Position;
+        s.SpawnPickup(PickupKind.Weapon, s.T(p0).Position + new Vector3(0.2f, 0, 0), WeaponId.Keris);
+
+        s.Step([new InputFrame(InputButtons.Grab), new InputFrame(InputButtons.Grab)]);
+        int armed = (s.World.Get<WeaponHolder>(p0).Weapon == WeaponId.Keris ? 1 : 0)
+                  + (s.World.Get<WeaponHolder>(p1).Weapon == WeaponId.Keris ? 1 : 0);
+        Assert.Equal(1, armed);
     }
 
     [Fact]

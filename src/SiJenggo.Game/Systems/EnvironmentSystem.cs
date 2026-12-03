@@ -339,7 +339,30 @@ public sealed partial class GameSession
                     case PickupKind.NasiPadang when hurt: health.Current = health.Max; break;
                     case PickupKind.Sate when hurt: health.Current = MathF.Min(health.Max, health.Current + health.Max * 0.5f); break;
                     case PickupKind.EsTeh when hurt || rage.Semangat < 100: health.Current = MathF.Min(health.Max, health.Current + health.Max * 0.15f); rage.Semangat = 100; break;
-                    case PickupKind.KopiTubruk: rage.Meter = MathF.Min(100, rage.Meter + 40); break;
+                    case PickupKind.KopiTubruk:
+                        if (rage.Active)
+                        {
+                            int maxTicks = Math.Max(1, (int)(600 * World.Get<Fighter>(pe).Stats.RageDuration));
+                            if (rage.ActiveTicks < maxTicks - 15)
+                            {
+                                rage.ActiveTicks = Math.Min(maxTicks, rage.ActiveTicks + (int)(maxTicks * 0.4f));
+                                rage.Meter = 100f * rage.ActiveTicks / maxTicks;
+                            }
+                            else
+                            {
+                                taken = false;
+                            }
+                        }
+                        else if (rage.Meter < 99.5f)
+                        {
+                            rage.Meter = MathF.Min(100, rage.Meter + 40);
+                        }
+                        else
+                        {
+                            taken = false;
+                        }
+
+                        break;
                     case PickupKind.Uang: player.Score += 1000; break;
                     default: taken = false; break;
                 }

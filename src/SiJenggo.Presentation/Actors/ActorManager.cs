@@ -210,8 +210,11 @@ public sealed class ActorManager : IDisposable
             body = procKey is null ? root.CreateChild("empty") : _procedural.Instance(procKey, root);
             if (visual.Kind == VisualKind.Pickup && visual.Variant >= 100)
             {
+                // Weapons are authored along +Y with grip at Y=0; rotate horizontal and offset by half-length so they spin around their centre.
+                var wid = (WeaponId)(visual.Variant - 100);
+                float halfLen = wid != WeaponId.None ? Weapons.Get(wid).Length * 0.5f : 0.3f;
                 body.EulerAngles = new Vector3(0, 0, MathF.PI / 2);
-                body.Position = new Vector3(0, 0.05f, 0);
+                body.Position = new Vector3(halfLen, 0.08f, 0);
             }
         }
 
@@ -285,10 +288,14 @@ public sealed class ActorManager : IDisposable
             }
 
             case VisualKind.Pickup:
+            {
+                var pk = world.Get<Pickup>(e);
                 view.Spin += dt * 1.8f;
                 view.Root.Rotation = Quaternion.CreateFromAxisAngle(Vector3.UnitY, view.Spin);
                 view.Root.Position += new Vector3(0, 0.12f + 0.06f * MathF.Sin(view.Spin * 2f), 0);
+                view.Root.Visible = !pk.Dropped || pk.Ticks < 960 || (pk.Ticks / 6) % 2 == 0;
                 break;
+            }
 
             case VisualKind.Projectile:
             {

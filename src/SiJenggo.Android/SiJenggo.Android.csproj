@@ -12,8 +12,8 @@
     <RootNamespace>SiJenggo.Android</RootNamespace>
     <ApplicationId>com.syubadubin.sijenggo</ApplicationId>
     <ApplicationTitle>Si Jenggo</ApplicationTitle>
-    <ApplicationVersion>2</ApplicationVersion>
-    <ApplicationDisplayVersion>0.1.1</ApplicationDisplayVersion>
+    <ApplicationVersion>3</ApplicationVersion>
+    <ApplicationDisplayVersion>0.1.2</ApplicationDisplayVersion>
     <RuntimeIdentifiers>android-arm64;android-x64</RuntimeIdentifiers>
     <IsPackable>false</IsPackable>
     <!-- Analyzer noise that does not fit an Android activity (Java naming, no ConfigureAwait in UI code). -->
